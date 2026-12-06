@@ -1,6 +1,8 @@
 require("dotenv").config();
 const express = require("express");
 const connectdb = require("./config/db.js");
+const productRoutes = require("./routes/productRoutes");
+const leadRoutes = require("./routes/leadRoutes");
 
 const app = express();
 
@@ -15,6 +17,9 @@ app.get("/", (req, res) => {
     data: null,
   });
 });
+
+app.use("/api/products", productRoutes);
+app.use("/api/leads", leadRoutes);
 
 app.use((req, res) => {
   return res.status(404).json({
