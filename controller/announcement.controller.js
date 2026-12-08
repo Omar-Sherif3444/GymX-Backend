@@ -1,6 +1,13 @@
 const mongoose = require("mongoose");
 const announcement = require("../model/announcement.model.js");
-const updatable = ["title", "message", "audience", "publishDate", "expiryDate"];
+const updatable = [
+  "title",
+  "message",
+  "audience",
+  "publishDate",
+  "expiryDate",
+  "status",
+];
 
 const expireOld = () => {
   return announcement.updateMany(
@@ -24,7 +31,7 @@ const createAnnouncement = async (req, res) => {
 
     const start = publishDate ? new Date(publishDate) : new Date();
 
-    if (expiryDate && new Date(expiryDate) < start) {
+    if (expiryDate && new Date(expiryDate) <= start) {
       return res.status(400).json({
         status: 400,
         message: "Expiry date cannot be earlier than publish date.",
@@ -81,8 +88,6 @@ const getAnnouncements = async (req, res) => {
       message: e.message,
       data: null,
     });
-
-    //add a 400 error?
   }
 };
 
@@ -99,7 +104,7 @@ const getAnnouncementById = async (req, res) => {
         data: null,
       });
     }
-    await expireOld();
+
     const announcementById = await announcement.findById(id);
 
     if (!announcementById) {

@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const announcementShema = new mongoose.Schema(
+const announcementSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
     message: { type: String, required: true },
@@ -25,4 +25,4 @@ const announcementShema = new mongoose.Schema(
   { timestamps: true },
 );
 
-module.exports = mongoose.model("Announcement", announcementShema);
+module.exports = mongoose.model("Announcement", announcementSchema);
