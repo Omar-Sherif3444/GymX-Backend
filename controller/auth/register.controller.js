@@ -1,4 +1,3 @@
-
 const bcrypt = require("bcryptjs");
 const USER = require("../../model/users/users.model.js");
 
@@ -81,9 +80,7 @@ const register = async (req, res) => {
       message: "User registered successfully",
       data: null,
     });
-
   } catch (error) {
-
     // Handle duplicate email error
     if (error.code === 11000) {
       return res.status(409).json({

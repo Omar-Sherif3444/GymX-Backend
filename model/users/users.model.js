@@ -1,10 +1,11 @@
 const mongoose = require("mongoose");
+const { url } = require("../../config/cloudinary");
 
 const userSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required:[ true, "Name is required" ],
+      required: [true, "Name is required"],
       trim: true,
     },
 
@@ -28,20 +29,18 @@ const userSchema = new mongoose.Schema(
       enum: ["member", "admin"],
       default: "member",
     },
-      profileImage: {
-      type: String,
-      default: "",
+    profileImage: {
+      url: { type: String, default: "" },
+      id: { type: String, default: "" },
     },
     isActive: {
       type: Boolean,
       default: true,
     },
-
   },
   {
     timestamps: true,
-  }
- 
+  },
 );
 
 const User = mongoose.model("User", userSchema);
