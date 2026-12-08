@@ -1,12 +1,11 @@
 
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const USER = require("../../models/user.model");
+const USER = require("../../model/users/users.model.js");
 
 const login = async (req, res) => {
     try {
      const { email, password } = req.body;
-        // Validation
         if (!email || !password) {
             return res.status(400).json({
                 status: 400,
@@ -15,7 +14,6 @@ const login = async (req, res) => {
             });
         }
 
-        // Check email format
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailRegex.test(email)) {
@@ -26,7 +24,6 @@ const login = async (req, res) => {
             });
         }
 
-        // Find user
         const check_user = await USER.findOne({ email })
             .select("+password");
 
@@ -38,7 +35,6 @@ const login = async (req, res) => {
             });
         }
 
-        // Compare password
         const check_pass = await bcrypt.compare(
             password,
             check_user.password
@@ -52,7 +48,6 @@ const login = async (req, res) => {
             });
         }
 
-        // Generate token
         const secret = process.env.SECRET_KEY;
 
         if (!secret) {

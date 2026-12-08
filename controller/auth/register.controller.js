@@ -1,13 +1,11 @@
 
 const bcrypt = require("bcryptjs");
-const USER = require("../../models/user.model");
+const USER = require("../../model/users/users.model.js");
 
 const register = async (req, res) => {
   try {
-    // 1. Receive data from frontend
     const { name, email, password } = req.body || {};
 
-    // 2. Validate required fields
     if (!name || !email || !password) {
       return res.status(400).json({
         status: 400,
@@ -16,7 +14,6 @@ const register = async (req, res) => {
       });
     }
 
-    // 3. Validate data types
     if (
       typeof name !== "string" ||
       typeof email !== "string" ||
@@ -32,7 +29,6 @@ const register = async (req, res) => {
     const cleanName = name.trim();
     const normalizedEmail = email.trim().toLowerCase();
 
-    // 4. Validate empty spaces
     if (!cleanName || !normalizedEmail) {
       return res.status(400).json({
         status: 400,
@@ -41,7 +37,6 @@ const register = async (req, res) => {
       });
     }
 
-    // 5. Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(normalizedEmail)) {
@@ -52,7 +47,6 @@ const register = async (req, res) => {
       });
     }
 
-    // 6. Validate password length
     if (password.length < 8) {
       return res.status(400).json({
         status: 400,
@@ -61,7 +55,6 @@ const register = async (req, res) => {
       });
     }
 
-    // 7. Check if user already exists
     const check_user = await USER.findOne({
       email: normalizedEmail,
     });
@@ -74,10 +67,8 @@ const register = async (req, res) => {
       });
     }
 
-    // 8. Hash password
     const hashed_password = await bcrypt.hash(password, 10);
 
-    // 9. Create new user
     await USER.create({
       name: cleanName,
       email: normalizedEmail,
