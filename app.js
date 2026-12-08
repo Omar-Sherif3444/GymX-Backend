@@ -6,6 +6,8 @@ const staff = require("./routes/staff.routes.js");
 const announcement = require("./routes/announcement.routes.js");
 const machines_router = require("./routes/machines/machine.route.js");
 
+const auth_router = require("./routes/auth/auth.route.js");
+
 const app = express();
 
 app.use(express.json());
@@ -23,11 +25,7 @@ app.get("/", (req, res) => {
   });
 });
 
-app.use("/api/machines", machines_router);
-
-app.use("/api/attendance", attendance);
-app.use("/api/staff", staff);
-app.use("/api/announcement", announcement);
+app.use("/api/v1/auth", auth_router);
 
 app.use((req, res) => {
   return res.status(404).json({
