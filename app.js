@@ -1,14 +1,21 @@
 require("dotenv").config();
 const express = require("express");
 const connectdb = require("./config/db.js");
+const attendance = require("./routes/attendance.routes.js");
+const staff = require("./routes/staff.routes.js");
+const announcement = require("./routes/announcement.routes.js");
+const machines_router = require("./routes/machines/machine.route.js");
 
 const auth_router = require("./routes/auth/auth.route.js");
 
 const app = express();
 
-connectdb();
-
 app.use(express.json());
+
+app.use(async (req, res, next) => {
+  await connectdb();
+  next();
+});
 
 app.get("/", (req, res) => {
   return res.status(200).json({

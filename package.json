@@ -12,7 +12,11 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+<<<<<<< HEAD
     "bcryptjs": "^3.0.3",
+=======
+    "cloudinary": "^2.11.0",
+>>>>>>> 9da2289961d1b5f414b4df6f64afe131e426215a
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^4.21.2",
