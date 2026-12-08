@@ -2,6 +2,8 @@ require("dotenv").config();
 const express = require("express");
 const connectdb = require("./config/db.js");
 
+const auth_router = require("./routes/auth/auth.route.js");
+
 const app = express();
 
 connectdb();
@@ -15,6 +17,8 @@ app.get("/", (req, res) => {
     data: null,
   });
 });
+
+app.use("/api/v1/auth", auth_router);
 
 app.use((req, res) => {
   return res.status(404).json({
