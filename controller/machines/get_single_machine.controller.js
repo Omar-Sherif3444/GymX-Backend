@@ -9,7 +9,6 @@ const machine_data = async (req, res) => {
       data: null,
     });
   }
-
   try {
     const check_machine = await machines_model.findOne(
       { id },
@@ -25,7 +24,7 @@ const machine_data = async (req, res) => {
     }
     res.status(200).json({
       status: 200,
-      message: "machines data route for admin and member",
+      message: "machine retriverd successfully",
       data: check_machine,
     });
   } catch (e) {
