@@ -1,7 +1,9 @@
 const machines_model = require("../../model/machines/machines.model.js");
+const upload_machine_image = require("../../services/upload_machine_image.service.js");
 
 const add_machine = async (req, res, next) => {
   const { id, name, description, howToUse } = req.body;
+  // const buffer = req.file.buffer;
 
   if (!id || !name || !description || !howToUse) {
     return res.status(400).json({
@@ -10,8 +12,10 @@ const add_machine = async (req, res, next) => {
       data: null,
     });
   }
+
   try {
     const check_machine = await machines_model.findOne({ id });
+    const machine_image = await upload_machine_image(req.file.buffer);
 
     if (check_machine) {
       return res.status(409).json({
@@ -21,12 +25,18 @@ const add_machine = async (req, res, next) => {
       });
     }
 
-    const new_machine = await machines_model.create(req.body);
+    await machines_model.create({
+      id,
+      name,
+      description,
+      howToUse,
+      image: { url: machine_image.url, id: machine_image.id },
+    });
 
     return res.status(201).json({
       status: 201,
       message: "machine add successfully",
-      data: new_machine,
+      data: null,
     });
   } catch (e) {
     throw new Error(`Failed to connect to the database due to ${e.message}`);
