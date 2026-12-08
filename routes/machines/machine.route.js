@@ -11,7 +11,7 @@ const machines_router = express.Router();
 machines_router.get("/data", machines_data);
 machines_router.get("/data/:id", machine_data);
 machines_router.post("/add", upload.single("image"), add_machine);
-machines_router.patch("/edit/:id", upload.single("image"), machines_edit);
+machines_router.put("/edit/:id", upload.single("image"), machines_edit);
 machines_router.delete("/delete/:id", machines_delete);
 
 machines_router.use((req, res) => {

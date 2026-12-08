@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 const machines_schema = mongoose.Schema(
   {
     id: {
-      type: Number,
+      type: String || Number,
       required: true,
       unique: true,
     },
