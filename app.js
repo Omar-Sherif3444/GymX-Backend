@@ -4,6 +4,7 @@ const connectdb = require("./config/db.js");
 const attendance = require("./routes/attendance.routes.js");
 const staff = require("./routes/staff.routes.js");
 const announcement = require("./routes/announcement.routes.js");
+const machines_router = require("./routes/machines/machine.route.js");
 
 const app = express();
 
@@ -21,6 +22,8 @@ app.get("/", (req, res) => {
     data: null,
   });
 });
+
+app.use("/api/machines", machines_router);
 
 app.use("/api/attendance", attendance);
 app.use("/api/staff", staff);
