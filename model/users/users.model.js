@@ -1,4 +1,5 @@
 // const mongoose = require("mongoose");
+// const { subscribe } = require("../../routes/machines/machine.route");
 
 // const user_schema = mongoose.Schema(
 //   {
@@ -8,6 +9,10 @@
 //     password: {},
 //     image: {},
 //     role: { enum: ["member", "admin"], default: "member" },
+//     subscribtion: {},
+//     qrcode: {},
 //   },
 //   { timestamps: true },
 // );
+// const user_model = mongoose.model("USER", user_schema);
+// module.exports = user_model;

@@ -2,7 +2,10 @@ const machines_model = require("../../model/machines/machines.model.js");
 
 const machines_data = async (req, res) => {
   try {
-    const check_machine = await machines_model.find({});
+    const check_machine = await machines_model.find(
+      {},
+      "id name image muscle bodyType state categories description howToUse safetyTips difficulty qrCode",
+    );
 
     if (check_machine.length === 0) {
       return res.status(404).json({
