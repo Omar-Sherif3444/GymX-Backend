@@ -1,7 +1,7 @@
 
 const express = require("express");
 
-const register = require("../../controllers/auth/register.controller.js");
+const register = require("../../controller/auth/register.controller.js");
 
 const router = express.Router();
 
