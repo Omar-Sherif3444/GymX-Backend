@@ -29,6 +29,7 @@ const connectdb = async () => {
       })
       .catch(() => {
         console.log("DB disconnected");
+        cashed_connection = null;
         return null;
       });
 

@@ -1,14 +1,24 @@
-require("dotenv").config();
 const express = require("express");
 const connectdb = require("./config/db.js");
 const productRoutes = require("./routes/productRoutes");
 const leadRoutes = require("./routes/leadRoutes");
 
+const attendance = require("./routes/attendance.routes.js");
+const staff = require("./routes/staff.routes.js");
+const announcement = require("./routes/announcement.routes.js");
+const machines_router = require("./routes/machines/machine.route.js");
+const member_router = require("./routes/members/member.route.js");
+const error = require("./middleware/error.middleware.js");
+
+require("dotenv").config();
+
+const auth_router = require("./routes/auth/auth.route.js");
+
 const app = express();
 
-connectdb();
-
 app.use(express.json());
+
+connectdb();
 
 app.get("/", (req, res) => {
   return res.status(200).json({
@@ -18,8 +28,18 @@ app.get("/", (req, res) => {
   });
 });
 
+ ahmed
 app.use("/api/products", productRoutes);
 app.use("/api/leads", leadRoutes);
+
+app.use("/api/machines", machines_router);
+app.use("/api/member", member_router);
+
+app.use("/api/attendance", attendance);
+app.use("/api/staff", staff);
+
+app.use("/api/v1/auth", auth_router);
+ master
 
 app.use((req, res) => {
   return res.status(404).json({
@@ -28,5 +48,6 @@ app.use((req, res) => {
     data: null,
   });
 });
+app.use(error);
 
 module.exports = app;
