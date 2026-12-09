@@ -23,6 +23,8 @@ const format_payment = (membership) => {
 const format_member = (member, memberships) => {
   const current = memberships[0];
   const result = {
+    // الـ _id بتاع MongoDB: صفحة الـ Check-in بتاعة زميلنا محتاجاه (attendance بيخزن Member._id)
+    _id: member._id,
     id: member.id,
     name: member.name,
     phone: member.phone,

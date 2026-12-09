@@ -1,6 +1,6 @@
 const machines_model = require("../../model/machines/machines.model.js");
 
-const machines_data = async (req, res) => {
+const machines_data = async (req, res, next) => {
   try {
     const check_machine = await machines_model.find(
       {},
@@ -21,7 +21,7 @@ const machines_data = async (req, res) => {
       data: check_machine,
     });
   } catch (e) {
-    throw new Error(`faild to retrive data ${e.message}`);
+    next(e);
   }
 };
 

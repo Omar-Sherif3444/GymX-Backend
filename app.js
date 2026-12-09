@@ -8,6 +8,8 @@ const announcement = require("./routes/announcement.routes.js");
 const machines_router = require("./routes/machines/machine.route.js");
 const member_router = require("./routes/members/member.route.js");
 const admin_member_router = require("./routes/members/admin_member.route.js");
+const lead_router = require("./routes/leadRoutes.js");
+const product_router = require("./routes/productRoutes.js");
 const error = require("./middleware/error.middleware.js");
 
 require("dotenv").config();
@@ -35,6 +37,9 @@ app.use("/api/members", admin_member_router);
 
 app.use("/api/attendance", attendance);
 app.use("/api/staff", staff);
+app.use("/api/announcements", announcement);
+app.use("/api/leads", lead_router);
+app.use("/api/products", product_router);
 
 app.use("/api/v1/auth", auth_router);
 
