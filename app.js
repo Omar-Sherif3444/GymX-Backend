@@ -1,14 +1,13 @@
 const express = require("express");
 const cors = require("cors");
 const connectdb = require("./config/db.js");
-const productRoutes = require("./routes/productRoutes");
-const leadRoutes = require("./routes/leadRoutes");
 
 const attendance = require("./routes/attendance.routes.js");
 const staff = require("./routes/staff.routes.js");
 const announcement = require("./routes/announcement.routes.js");
 const machines_router = require("./routes/machines/machine.route.js");
 const member_router = require("./routes/members/member.route.js");
+const admin_member_router = require("./routes/members/admin_member.route.js");
 const error = require("./middleware/error.middleware.js");
 
 require("dotenv").config();
@@ -17,26 +16,10 @@ const auth_router = require("./routes/auth/auth.route.js");
 
 const app = express();
 
-app.use(
-  cors({
-    origin: "https://gym-x-kappa.vercel.app",
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-  }),
-);
-
+app.use(cors());
 app.use(express.json());
 
-app.use(async (req, res, next) => {
-  try {
-    await connectdb();
-    next();
-  } catch (error) {
-    res.status(503).json({
-      message: "database connection failed",
-    });
-  }
-});
+connectdb();
 
 app.get("/", (req, res) => {
   return res.status(200).json({
@@ -46,11 +29,9 @@ app.get("/", (req, res) => {
   });
 });
 
-app.use("/api/products", productRoutes);
-app.use("/api/leads", leadRoutes);
-
 app.use("/api/machines", machines_router);
 app.use("/api/member", member_router);
+app.use("/api/members", admin_member_router);
 
 app.use("/api/attendance", attendance);
 app.use("/api/staff", staff);
