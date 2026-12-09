@@ -1,4 +1,5 @@
 const express = require("express");
+const cors = require("cors");
 const connectdb = require("./config/db.js");
 const productRoutes = require("./routes/productRoutes");
 const leadRoutes = require("./routes/leadRoutes");
@@ -16,9 +17,26 @@ const auth_router = require("./routes/auth/auth.route.js");
 
 const app = express();
 
+app.use(
+  cors({
+    origin: "https://gym-x-kappa.vercel.app",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
+
 app.use(express.json());
 
-connectdb();
+app.use(async (req, res, next) => {
+  try {
+    await connectdb();
+    next();
+  } catch (error) {
+    res.status(503).json({
+      message: "database connection failed",
+    });
+  }
+});
 
 app.get("/", (req, res) => {
   return res.status(200).json({
