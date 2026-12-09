@@ -1,6 +1,6 @@
 const machines_model = require("../../model/machines/machines.model.js");
 
-const machine_data = async (req, res) => {
+const machine_data = async (req, res, next) => {
   const { id } = req.params;
   if (!id) {
     return res.status(400).json({
@@ -28,7 +28,7 @@ const machine_data = async (req, res) => {
       data: check_machine,
     });
   } catch (e) {
-    throw new Error(`faild to retrive data ${e.message}`);
+    next(e);
   }
 };
 module.exports = machine_data;

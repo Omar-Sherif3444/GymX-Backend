@@ -39,7 +39,7 @@ const add_machine = async (req, res, next) => {
       data: null,
     });
   } catch (e) {
-    throw new Error(`Failed to connect to the database due to ${e.message}`);
+    next(e);
   }
 };
 
