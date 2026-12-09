@@ -3,7 +3,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const USER = require("../../model/users/users.model.js");
 
-const login = async (req, res) => {
+const login = async (req, res, next) => {
     try {
      const { email, password } = req.body;
         if (!email || !password) {
@@ -78,14 +78,9 @@ const login = async (req, res) => {
             },
         });
 
-    } catch (error) {
-        console.error("Login Error:", error);
-
-        return res.status(500).json({
-            status: 500,
-            message: "Internal server error",
-            data: null,
-        });
+    } catch (e) {
+        next(e);
+        
     }
 };
 
