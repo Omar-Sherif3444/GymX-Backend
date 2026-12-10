@@ -10,7 +10,7 @@ const freezeMembership = require("../../controller/members/freeze_membership.con
 const unfreezeMembership = require("../../controller/members/unfreeze_membership.controller.js");
 const changeMembershipPlan = require("../../controller/members/change_membership_plan.controller.js");
 const getMembershipHistory = require("../../controller/members/get_membership_history.controller.js");
-const upload = require("../../middleware/multer.middleare.js");
+const upload = require("../../middleware/multer.middleware.js");
 
 // راوتس إدارة الأعضاء من لوحة الأدمن (متركبة في app.js على /api/members)
 const admin_member_router = express.Router();
