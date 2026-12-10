@@ -21,7 +21,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-connectdb();
+app.use(async (req, res, next) => {
+  try {
+    await connectdb();
+    next();
+  } catch (error) {
+    res.status(503).json({
+      message: "database connection failed",
+    });
+  }
+});
 
 app.get("/", (req, res) => {
   return res.status(200).json({
