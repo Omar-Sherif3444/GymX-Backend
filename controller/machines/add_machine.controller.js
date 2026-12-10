@@ -1,5 +1,8 @@
 const machines_model = require("../../model/machines/machines.model.js");
-const upload_machine_image = require("../../services/upload_machine_image.service.js");
+const {
+  upload_image,
+  image_folder,
+} = require("../../services/upload_image.service.js");
 
 const add_machine = async (req, res, next) => {
   const { id, name, description, howToUse } = req.body;
@@ -15,7 +18,11 @@ const add_machine = async (req, res, next) => {
 
   try {
     const check_machine = await machines_model.findOne({ id });
-    const machine_image = await upload_machine_image(req.file.buffer);
+
+    const machine_image = await upload_image(
+      req.file.buffer,
+      image_folder.MACHINE,
+    );
 
     if (check_machine) {
       return res.status(409).json({
