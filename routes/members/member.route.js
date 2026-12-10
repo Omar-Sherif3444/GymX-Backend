@@ -28,7 +28,9 @@ member_router.get(
   authorization("member", "admin"),
   member_dashboard_data,
 );
+
 // member_router.get("/subscription", member_subscription_data);
+
 member_router.get(
   "/qrcode/id",
   authentication,
