@@ -1,4 +1,4 @@
-const user_model = require("../../model/users/users.model.js");
+const User = require("../../model/users/users.model.js");
 
 const member_subscription_data = async (req, res) => {
   const { id } = req.body;
@@ -10,10 +10,7 @@ const member_subscription_data = async (req, res) => {
     });
   }
   try {
-    const check_subscription = await user_model.findOne(
-      { id },
-      "name subscription",
-    );
+    const check_subscription = await User.findOne({ id }, "name subscription");
     if (!check_subscription) {
       return res.status(404).json({
         status: 404,
