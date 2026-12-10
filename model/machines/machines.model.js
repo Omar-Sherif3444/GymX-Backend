@@ -1,14 +1,12 @@
 const mongoose = require("mongoose");
-
 const machines_schema = mongoose.Schema(
   {
     id: {
-      type: Number,
+      type: String || Number,
       required: true,
       unique: true,
     },
     name: { type: String, required: true },
-    // image:{},
     muscle: { type: [String], required: false },
     bodyType: { type: String, required: false },
     state: { type: String, required: false, default: "working" },
@@ -17,9 +15,13 @@ const machines_schema = mongoose.Schema(
     howToUse: { type: String, required: true },
     safetyTips: { type: String, required: false },
     difficulty: { type: String, required: false },
+    image: {
+      url: { type: String, required: true },
+      id: { type: String, required: true },
+    },
+
     // qrCode: {},
   },
-
   { timestamps: true },
 );
 
