@@ -11,9 +11,14 @@ const unfreezeMembership = require("../../controller/members/unfreeze_membership
 const changeMembershipPlan = require("../../controller/members/change_membership_plan.controller.js");
 const getMembershipHistory = require("../../controller/members/get_membership_history.controller.js");
 const upload = require("../../middleware/multer.middleware.js");
+const authentication = require("../../middleware/authentication.middleware.js");
+const authorization = require("../../middleware/authorization.middleware.js");
 
 // راوتس إدارة الأعضاء من لوحة الأدمن (متركبة في app.js على /api/members)
 const admin_member_router = express.Router();
+    
+admin_member_router.use(authentication);
+admin_member_router.use(authorization(["admin"]));
 
 admin_member_router.get("/", getAllMembers);
 admin_member_router.post("/", upload.single("photo"), createMember);

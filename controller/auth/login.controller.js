@@ -1,11 +1,12 @@
-
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const USER = require("../../model/users/users.model.js");
 
 const login = async (req, res, next) => {
-    try {
-     const { email, password } = req.body;
+    try { 
+        const { email: rawEmail, password } = req.body || {};
+        const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : rawEmail;
+        
         if (!email || !password) {
             return res.status(400).json({
                 status: 400,
@@ -28,12 +29,12 @@ const login = async (req, res, next) => {
             .select("+password");
 
         if (!check_user) {
-            return res.status(404).json({
-                status: 404,
-                message: "User not found",
-                data: null,
-            });
-        }
+  return res.status(401).json({
+    status: 401,
+    message: "Incorrect email or password",
+    data: null,
+  });
+}
 
         const check_pass = await bcrypt.compare(
             password,
@@ -47,6 +48,14 @@ const login = async (req, res, next) => {
                 data: null,
             });
         }
+
+        if (!check_user.isActive) {
+  return res.status(403).json({
+    status: 403,
+    message: "Account is inactive",
+    data: null,
+  });
+}
 
         const secret = process.env.SECRET_KEY;
 

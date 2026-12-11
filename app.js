@@ -1,7 +1,6 @@
 const express = require("express");
 const cors = require("cors");
 const connectdb = require("./config/db.js");
-
 const attendance = require("./routes/attendance.routes.js");
 const staff = require("./routes/staff.routes.js");
 const announcement = require("./routes/announcement.routes.js");
@@ -22,7 +21,23 @@ const authorization = require("./middleware/authorization.middleware.js");
 
 const app = express();
 
-app.use(cors());
+const allowedOrigins = (
+  process.env.CLIENT_ORIGINS || "http://localhost:5173,http://127.0.0.1:5173"
+)
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      const err = new Error("Origin not allowed by CORS");
+      err.statusCode = 403;
+      return callback(err);
+    },
+  }),
+);
 app.use(express.json());
 
 app.use(async (req, res, next) => {
@@ -44,6 +59,7 @@ app.get("/", (req, res) => {
   });
 });
 
+
 app.use("/api/machines", machines_router);
 app.use("/api/member", member_router);
 app.use("/api/members", admin_member_router);
@@ -57,6 +73,7 @@ app.use("/api/reports", reports_router);
 app.use("/api/admin", authentication, authorization("admin"), adminDashboard);
 
 app.use("/api/v1/auth", auth_router);
+
 
 app.use((req, res) => {
   return res.status(404).json({
