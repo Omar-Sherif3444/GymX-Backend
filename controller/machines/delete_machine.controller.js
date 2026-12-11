@@ -5,7 +5,7 @@ const machines_delete = async (req, res, next) => {
   if (!id) {
     return res.status(404).json({
       status: 404,
-      message: "invaild not input",
+      message: "invaild input",
       data: null,
     });
   }

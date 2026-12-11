@@ -1,7 +1,7 @@
 const User = require("../../model/users/users.model.js");
 
 const member_dashboard_data = async (req, res) => {
-  const id = req.params.id;
+  const id = req.user;
   if (!id) {
     return res.status(400).json({
       status: 400,
