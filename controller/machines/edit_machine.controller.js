@@ -1,5 +1,8 @@
 const machines_model = require("../../model/machines/machines.model.js");
-const upload_machine_image = require("../../services/upload_machine_image.service.js");
+const {
+  upload_image,
+  image_folder,
+} = require("../../services/upload_image.service.js");
 
 const machines_edit = async (req, res, next) => {
   const { id } = req.params;
@@ -20,7 +23,7 @@ const machines_edit = async (req, res, next) => {
     Object.assign(machine, updatedData);
 
     if (image) {
-      const updated_image = await upload_machine_image(image.buffer);
+      const updated_image = await upload_image(image.buffer, image_folder);
 
       machine.image = {
         url: updated_image.url,

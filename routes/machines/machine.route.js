@@ -4,7 +4,7 @@ const machines_data = require("../../controller/machines/get_all_machines.contro
 const add_machine = require("../../controller/machines/add_machine.controller.js");
 const machines_edit = require("../../controller/machines/edit_machine.controller.js");
 const machines_delete = require("../../controller/machines/delete_machine.controller.js");
-const upload = require("../../middleware/mullter.middleware.js");
+const upload = require("../../middleware/multer.middleware.js");
 
 const machines_router = express.Router();
 
