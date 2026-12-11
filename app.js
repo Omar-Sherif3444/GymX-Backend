@@ -21,24 +21,23 @@ const authorization = require("./middleware/authorization.middleware.js");
 
 const app = express();
 
-const allowedOrigins = (
-  process.env.CLIENT_ORIGINS || "http://localhost:5173,http://127.0.0.1:5173"
-)
-  .split(",")
-  .map((o) => o.trim())
-  .filter(Boolean);
+const allowed_frontedn_origins = [
+  "http://localhost:5173",
+  "https://gym-x-kappa.vercel.app",
+];
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin))
-        return callback(null, true);
-      const err = new Error("Origin not allowed by CORS");
-      err.statusCode = 403;
-      return callback(err);
+    origin: (front_origin, next) => {
+      if (allowed_frontedn_origins.includes(front_origin)) {
+        return next(null, true);
+      }
+
+      return next(new Error("blocked origin"));
     },
   }),
 );
+
 app.use(express.json());
 
 app.use(async (req, res, next) => {
