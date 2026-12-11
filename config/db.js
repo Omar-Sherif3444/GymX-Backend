@@ -18,7 +18,6 @@ const connectdb = async () => {
     cashed_connection = mongoose
       .connect(MONGODB_URL, {
         maxPoolSize: 5,
-        bufferCommands: false,
         serverSelectionTimeoutMS: 10000,
         socketTimeoutMS: 45000,
       })
