@@ -4,12 +4,29 @@ const upload_staff_photo = require("../services/upload_staff_photo.service.js");
 
 const createStaff = async (req, res) => {
   try {
-    const staff = new StaffProfile(req.body);
-    if (req.file) {
-      await staff.validate();
-      staff.photo = await upload_staff_photo(req.file.buffer);
+    const { name, email, phone } = req.body;
+
+    if (!name || !email) {
+      return res.status(401).json({
+        status: 401,
+        message: "all fields required",
+        data: null,
+      });
     }
-    await staff.save();
+
+    if (req.file) {
+      staffImage = await upload_staff_photo(req.file.buffer);
+    }
+
+    await StaffProfile.create({
+      name,
+      email,
+      phone,
+      photo: {
+        url: staffImage.url,
+        id: staffImage.id,
+      },
+    });
     return res.status(201).json({
       status: 201,
       message: "staff created",
