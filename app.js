@@ -29,7 +29,7 @@ const allowed_frontedn_origins = [
 app.use(
   cors({
     origin: (front_origin, next) => {
-      if (allowed_frontedn_origins.includes(front_origin)) {
+      if (!front_origin || allowed_frontedn_origins.includes(front_origin)) {
         return next(null, true);
       }
 
