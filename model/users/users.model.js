@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-const { url } = require("../../config/cloudinary");
 
 const userSchema = new mongoose.Schema(
   {
