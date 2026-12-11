@@ -1,3 +1,4 @@
+const cloudinary = require("../../config/cloudinary.js");
 const machines_model = require("../../model/machines/machines.model.js");
 const {
   upload_image,
@@ -19,24 +20,28 @@ const machines_edit = async (req, res, next) => {
         data: null,
       });
     }
-
     Object.assign(machine, updatedData);
 
     if (image) {
+      const old_image_id = machine.image?.id;
+
       const updated_image = await upload_image(image.buffer, image_folder);
 
       machine.image = {
         url: updated_image.url,
         id: updated_image.id,
       };
-    }
 
+      if (old_image_id) {
+        await cloudinary.uploader.destroy(old_image_id);
+      }
+    }
     await machine.save();
 
     return res.status(200).json({
       status: 200,
       message: "machine updated successfully",
-      data: null,
+      data: machine,
     });
   } catch (error) {
     next(error);

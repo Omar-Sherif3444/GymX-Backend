@@ -23,7 +23,7 @@ member_router.get(
   get_member_pass,
 );
 member_router.get(
-  "/dashboard/:id",
+  "/dashboard",
   authentication,
   authorization("member", "admin"),
   member_dashboard_data,

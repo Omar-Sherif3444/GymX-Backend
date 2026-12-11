@@ -31,7 +31,8 @@ const allowedOrigins = (
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      if (!origin || allowedOrigins.includes(origin))
+        return callback(null, true);
       const err = new Error("Origin not allowed by CORS");
       err.statusCode = 403;
       return callback(err);
@@ -59,7 +60,6 @@ app.get("/", (req, res) => {
   });
 });
 
-
 app.use("/api/machines", machines_router);
 app.use("/api/member", member_router);
 app.use("/api/members", admin_member_router);
@@ -73,7 +73,6 @@ app.use("/api/reports", reports_router);
 app.use("/api/admin", authentication, authorization("admin"), adminDashboard);
 
 app.use("/api/v1/auth", auth_router);
-
 
 app.use((req, res) => {
   return res.status(404).json({
