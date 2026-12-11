@@ -9,13 +9,17 @@ const {
   publishAnnouncement,
 } = require("../controller/announcement.controller.js");
 
-const router = express.Router();
+const authentication = require("../middleware/authentication.middleware.js");
+const authorization = require("../middleware/authorization.middleware.js");
 
-router.post("/", createAnnouncement);
+const router = express.Router();
+const admin = [authentication, authorization("admin")];
+
+router.post("/", admin, createAnnouncement);
 router.get("/", getAnnouncements);
 router.get("/:id", getAnnouncementById);
-router.patch("/:id", updateAnnouncement);
-router.delete("/:id", deleteAnnouncement);
-router.patch("/:id/publish", publishAnnouncement);
+router.patch("/:id", admin, updateAnnouncement);
+router.delete("/:id", admin, deleteAnnouncement);
+router.patch("/:id/publish", admin, publishAnnouncement);
 
 module.exports = router;
