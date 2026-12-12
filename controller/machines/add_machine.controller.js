@@ -5,15 +5,30 @@ const {
 } = require("../../services/upload_image.service.js");
 
 const add_machine = async (req, res, next) => {
-  const machine_data = req.body;
-
   try {
-    const { id, name, description, howToUse, muscle } = machine_data;
+    const {
+      id,
+      name,
+      description,
+      howToUse,
+      muscle,
+      bodyType,
+      categories,
+      difficulty,
+    } = req.body;
 
-    if (!id || !name || !description || !howToUse) {
+    if (
+      !id ||
+      !name ||
+      !description ||
+      !howToUse ||
+      !bodyType ||
+      !categories ||
+      !difficulty
+    ) {
       return res.status(400).json({
         status: 400,
-        message: "Base data are required",
+        message: "Please fill in all required fields",
         data: null,
       });
     }
@@ -41,18 +56,14 @@ const add_machine = async (req, res, next) => {
       image_folder.MACHINE,
     );
 
-    const new_machine = await machines_model.create({
-      ...machine_data,
-
-      muscle: Array.isArray(muscle)
+    await machines_model.create({
+      ...req.body,
+      muscle: muscle
         ? muscle
-        : muscle
-          ? muscle
-              .split(",")
-              .map((item) => item.trim())
-              .filter(Boolean)
-          : [],
-
+            .split(",")
+            .map((item) => item.trim())
+            .filter(Boolean)
+        : [],
       image: {
         url: machine_image.url,
         id: machine_image.id,
