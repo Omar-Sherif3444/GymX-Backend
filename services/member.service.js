@@ -31,7 +31,7 @@ const format_member = (member, memberships) => {
     email: member.email,
     dateOfBirth: member.dateOfBirth,
     gender: member.gender,
-    photo: member.photo.url || null,
+    photo: member.photo?.url || null,
     notes: member.notes,
     joinDate: member.joinDate,
     planId: null,
