@@ -66,21 +66,10 @@ const getAnnouncements = async (req, res) => {
   try {
     await expireOld();
 
-    const { status, audience } = req.query;
-    const statuses = ["Draft", "Published", "Expired"];
-
-    if (status && !statuses.includes(status)) {
-      return res.status(400).json({
-        status: 400,
-        message: "Status must be Draft, Published or Expired.",
-        data: null,
-      });
-    }
-
-    const announcements = (await announcement.find())
-      .filter((a) => !status || a.status === status)
-      .filter((a) => !audience || a.audience === audience)
-      .sort((a, b) => b.createdAt - a.createdAt);
+ const announcements = (await announcement.find()).sort(
+      (a, b) => b.createdAt - a.createdAt,
+    );
+    
     return res.status(200).json({
       status: 200,
       message: "Announcements retrieved successfully.",
