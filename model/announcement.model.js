@@ -18,7 +18,7 @@ const announcementSchema = new mongoose.Schema(
     },
     publishedBy: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "admin",
+      ref: "user",
       required: true,
     },
   },
