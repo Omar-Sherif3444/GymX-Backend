@@ -1,6 +1,6 @@
 const member_model = require("../../model/member.model.js");
 const membership_model = require("../../model/membership.model.js");
-const { get_plan, today_iso, add_months } = require("../../services/membership.service.js");
+const { valid_date, get_plan, today_iso, add_months } = require("../../services/membership.service.js");
 const { format_member } = require("../../services/member.service.js");
 
 // POST /api/members/:id/memberships
@@ -22,7 +22,7 @@ const createMembership = async (req, res) => {
   const today = today_iso();
   let start = today;
   if (startDate) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate) || startDate < today) {
+    if (!valid_date(startDate) || startDate < today) {
       return res.status(400).json({
         status: 400,
         message: "Start date can't be in the past.",

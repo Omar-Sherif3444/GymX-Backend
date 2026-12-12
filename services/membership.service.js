@@ -44,7 +44,14 @@ const days_between = (from, to) => {
   return Math.round((new Date(`${to}T00:00:00Z`) - new Date(`${from}T00:00:00Z`)) / ONE_DAY);
 };
 
+const valid_date = (value) => {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+};
+
 module.exports = {
+  valid_date,
   get_plan,
   today_iso,
   add_days,
