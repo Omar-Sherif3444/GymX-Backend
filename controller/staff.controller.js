@@ -51,11 +51,13 @@ const createStaff = async (req, res) => {
     });
   }
 };
+
 const getAllStaff = async (req, res) => {
   try {
     const staff = await StaffProfile.find().sort({
       createdAt: -1,
     });
+
     return res.status(200).json({
       status: 200,
       message: "all staff",
@@ -65,9 +67,11 @@ const getAllStaff = async (req, res) => {
     return res.status(500).json({
       status: 500,
       message: e.message,
+      data: null,
     });
   }
 };
+
 const getStaffById = async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {

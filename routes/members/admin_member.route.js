@@ -19,7 +19,6 @@ const admin_member_router = express.Router();
     
 admin_member_router.use(authentication);
 admin_member_router.use(authorization("admin"));
-
 admin_member_router.get("/", getAllMembers);
 admin_member_router.post("/", upload.single("photo"), createMember);
 admin_member_router.get("/:id", getMemberById);
