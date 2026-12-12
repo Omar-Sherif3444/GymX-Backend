@@ -18,7 +18,6 @@ const connectdb = async () => {
     cashed_connection = mongoose
       .connect(MONGODB_URL, {
         maxPoolSize: 5,
-        bufferCommands: false,
         serverSelectionTimeoutMS: 10000,
         socketTimeoutMS: 45000,
       })
@@ -27,8 +26,8 @@ const connectdb = async () => {
 
         return mongoose.connection;
       })
-      .catch(() => {
-        console.log("DB disconnected");
+      .catch((e) => {
+        console.log(`DB disconnected: ${e.message}`);
         cashed_connection = null;
         return null;
       });

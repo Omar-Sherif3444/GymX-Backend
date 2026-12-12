@@ -1,7 +1,7 @@
 const member_model = require("../../model/member.model.js");
 const membership_model = require("../../model/membership.model.js");
 const upload_profile_image = require("../../services/upload_profile_image.service.js");
-const { get_plan, today_iso, add_months, days_between } = require("../../services/membership.service.js");
+const { valid_date, get_plan, today_iso, add_months } = require("../../services/membership.service.js");
 const { format_member } = require("../../services/member.service.js");
 
 // POST /api/members
@@ -28,14 +28,14 @@ const createMember = async (req, res) => {
 
   // نفس قواعد الفرونت: البداية مش في الماضي، والعضو عنده 14 سنة على الأقل
   const today = today_iso();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate) || startDate < today) {
+  if (!valid_date(startDate) || startDate < today) {
     return res.status(400).json({
       status: 400,
       message: "Start date can't be in the past.",
       data: null,
     });
   }
-  if (days_between(dateOfBirth, today) < 365 * 14) {
+  if (!valid_date(dateOfBirth) || dateOfBirth > add_months(today, -168)) {
     return res.status(400).json({
       status: 400,
       message: "Members must be at least 14 years old.",

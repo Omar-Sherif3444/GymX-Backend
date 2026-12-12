@@ -3,7 +3,7 @@ const error = (er, req, res, next) => {
 
   res.status(code).json({
     status: code,
-    message: `${er.message || "server down"}`,
+    message: `${er.message || "something went wrong"}`,
     data: null,
   });
 };

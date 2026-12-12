@@ -1,8 +1,32 @@
 const mongoose = require("mongoose");
 const StaffProfile = require("../model/staffProfile.model.js");
+const upload_staff_photo = require("../services/upload_staff_photo.service.js");
+
 const createStaff = async (req, res) => {
   try {
-    const staff = await StaffProfile.create(req.body);
+    const { name, email, phone } = req.body;
+
+    if (!name || !email) {
+      return res.status(401).json({
+        status: 401,
+        message: "all fields required",
+        data: null,
+      });
+    }
+
+    if (req.file) {
+      staffImage = await upload_staff_photo(req.file.buffer);
+    }
+
+    await StaffProfile.create({
+      name,
+      email,
+      phone,
+      photo: {
+        url: staffImage.url,
+        id: staffImage.id,
+      },
+    });
     return res.status(201).json({
       status: 201,
       message: "staff created",
@@ -79,14 +103,14 @@ const updateStaff = async (req, res) => {
         message: "invalid id",
       });
     }
-    const staff = await StaffProfile.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      {
-        new: true,
-        runValidators: true,
-      },
-    );
+    const updates = { ...req.body };
+    if (req.file && (await StaffProfile.exists({ _id: req.params.id }))) {
+      updates.photo = await upload_staff_photo(req.file.buffer);
+    }
+    const staff = await StaffProfile.findByIdAndUpdate(req.params.id, updates, {
+      new: true,
+      runValidators: true,
+    });
     if (!staff) {
       return res.status(404).json({
         status: 404,

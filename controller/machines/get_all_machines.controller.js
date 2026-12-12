@@ -2,12 +2,9 @@ const machines_model = require("../../model/machines/machines.model.js");
 
 const machines_data = async (req, res, next) => {
   try {
-    const check_machine = await machines_model.find(
-      {},
-      "id name image muscle bodyType state categories description howToUse safetyTips difficulty qrCode",
-    );
+    const check_machines = await machines_model.find({});
 
-    if (check_machine.length === 0) {
+    if (check_machines.length === 0) {
       return res.status(404).json({
         status: 404,
         message: "no machines found",
@@ -18,7 +15,7 @@ const machines_data = async (req, res, next) => {
     res.status(200).json({
       status: 200,
       message: "machines data retrieved successfully",
-      data: check_machine,
+      data: check_machines,
     });
   } catch (e) {
     next(e);

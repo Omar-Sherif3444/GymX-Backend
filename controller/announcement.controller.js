@@ -46,8 +46,7 @@ const createAnnouncement = async (req, res) => {
       publishDate: start,
       expiryDate: expiryDate || null,
       status: status || "Draft",
-      //will remove "req.body.publishedBy" later
-      publishedBy: req.user?._id || req.body.publishedBy,
+      publishedBy: req.user.id,
     });
 
     return res.status(201).json({

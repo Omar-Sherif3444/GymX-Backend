@@ -1,7 +1,6 @@
 const express = require("express");
 const cors = require("cors");
 const connectdb = require("./config/db.js");
-
 const attendance = require("./routes/attendance.routes.js");
 const staff = require("./routes/staff.routes.js");
 const announcement = require("./routes/announcement.routes.js");
@@ -22,7 +21,23 @@ const authorization = require("./middleware/authorization.middleware.js");
 
 const app = express();
 
-app.use(cors());
+const allowed_frontedn_origins = [
+  "http://localhost:5173",
+  "https://gym-x-kappa.vercel.app",
+];
+
+app.use(
+  cors({
+    origin: (front_origin, next) => {
+      if (!front_origin || allowed_frontedn_origins.includes(front_origin)) {
+        return next(null, true);
+      }
+
+      return next(new Error("blocked origin"));
+    },
+  }),
+);
+
 app.use(express.json());
 
 app.use(async (req, res, next) => {
