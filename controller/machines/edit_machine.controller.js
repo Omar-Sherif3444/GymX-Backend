@@ -25,8 +25,10 @@ const machines_edit = async (req, res, next) => {
     if (image) {
       const old_image_id = machine.image?.id;
 
-      const updated_image = await upload_image(image.buffer, image_folder);
-
+      const updated_image = await upload_image(
+        image.buffer,
+        image_folder.MACHINE,
+      );
       machine.image = {
         url: updated_image.url,
         id: updated_image.id,
