@@ -5,24 +5,28 @@ const {
 } = require("../../services/upload_image.service.js");
 
 const add_machine = async (req, res, next) => {
-  const { id, name, description, howToUse } = req.body;
-  // const buffer = req.file.buffer;
-
-  if (!id || !name || !description || !howToUse) {
-    return res.status(400).json({
-      status: 400,
-      message: "Base data are required",
-      data: null,
-    });
-  }
+  const machine_data = req.body;
 
   try {
-    const check_machine = await machines_model.findOne({ id });
+    const { id, name, description, howToUse, muscle } = machine_data;
 
-    const machine_image = await upload_image(
-      req.file.buffer,
-      image_folder.MACHINE,
-    );
+    if (!id || !name || !description || !howToUse) {
+      return res.status(400).json({
+        status: 400,
+        message: "Base data are required",
+        data: null,
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        status: 400,
+        message: "Machine image is required",
+        data: null,
+      });
+    }
+
+    const check_machine = await machines_model.findOne({ id });
 
     if (check_machine) {
       return res.status(409).json({
@@ -32,21 +36,36 @@ const add_machine = async (req, res, next) => {
       });
     }
 
-    await machines_model.create({
-      id,
-      name,
-      description,
-      howToUse,
-      image: { url: machine_image.url, id: machine_image.id },
+    const machine_image = await upload_image(
+      req.file.buffer,
+      image_folder.MACHINE,
+    );
+
+    const new_machine = await machines_model.create({
+      ...machine_data,
+
+      muscle: Array.isArray(muscle)
+        ? muscle
+        : muscle
+          ? muscle
+              .split(",")
+              .map((item) => item.trim())
+              .filter(Boolean)
+          : [],
+
+      image: {
+        url: machine_image.url,
+        id: machine_image.id,
+      },
     });
 
     return res.status(201).json({
       status: 201,
-      message: "machine add successfully",
+      message: "Machine added successfully",
       data: null,
     });
-  } catch (e) {
-    next(e);
+  } catch (error) {
+    next(error);
   }
 };
 
