@@ -26,8 +26,8 @@ const connectdb = async () => {
 
         return mongoose.connection;
       })
-      .catch((err) => {
-        +console.log("DB disconnected:", err.message);
+      .catch((e) => {
+        console.log(`DB disconnected: ${e.message}`);
         cashed_connection = null;
         return null;
       });
