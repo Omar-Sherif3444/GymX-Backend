@@ -59,7 +59,7 @@ const getAllStaff = async (req, res) => {
     return res.status(200).json({
       status: 200,
       message: "all staff",
-      data: null,
+      data: staff,
     });
   } catch (e) {
     return res.status(500).json({
