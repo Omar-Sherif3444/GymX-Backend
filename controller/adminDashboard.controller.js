@@ -93,6 +93,7 @@ const getAdminDashboard = async (req, res) => {
       }
 
       inGymNow.push({
+        memberId: String(record.member),
         name: member ? member.name : null,
         checkInTime: record.checkInTime,
         minutesInside: Math.round((now - record.checkInTime) / 60000),

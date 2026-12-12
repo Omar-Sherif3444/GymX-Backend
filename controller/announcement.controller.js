@@ -38,7 +38,6 @@ const createAnnouncement = async (req, res) => {
         data: null,
       });
     }
-
     const newAnnouncement = await announcement.create({
       title,
       message,
@@ -68,14 +67,20 @@ const getAnnouncements = async (req, res) => {
     await expireOld();
 
     const { status, audience } = req.query;
-    const filter = {};
-    if (status) filter.status = status;
-    if (audience) filter.audience = audience;
+    const statuses = ["Draft", "Published", "Expired"];
 
-    const announcements = await announcement
-      .find(filter)
-      .sort({ createdAt: -1 });
+    if (status && !statuses.includes(status)) {
+      return res.status(400).json({
+        status: 400,
+        message: "Status must be Draft, Published or Expired.",
+        data: null,
+      });
+    }
 
+    const announcements = (await announcement.find())
+      .filter((a) => !status || a.status === status)
+      .filter((a) => !audience || a.audience === audience)
+      .sort((a, b) => b.createdAt - a.createdAt);
     return res.status(200).json({
       status: 200,
       message: "Announcements retrieved successfully.",
@@ -169,14 +174,6 @@ const updateAnnouncement = async (req, res) => {
         message: "Expiry date cannot be earlier than publish date.",
         data: null,
       });
-    }
-
-    if (
-      announcementToUpdate.status === "Expired" &&
-      (!announcementToUpdate.expiryDate ||
-        announcementToUpdate.expiryDate > new Date())
-    ) {
-      announcementToUpdate.status = "Published";
     }
 
     await announcementToUpdate.save();
