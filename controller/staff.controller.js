@@ -18,7 +18,7 @@ const createStaff = async (req, res) => {
       staffImage = await upload_staff_photo(req.file.buffer);
     }
 
-    await StaffProfile.create({
+    const staff = await StaffProfile.create({
       name,
       email,
       phone,
