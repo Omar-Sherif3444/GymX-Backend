@@ -1,41 +1,37 @@
 const User = require("../../model/users/users.model");
 const qr_generator = require("../../services/qr_generate.service");
 
-const qr_code = async (req, res) => {
-  const id = req.params.id;
-
-  if (!id) {
-    return res.status(400).json({
-      status: 400,
-      message: "failed to recive id",
-    });
-  }
-
+const qr_code = async (req, res, next) => {
   try {
-    const check_member = await User.findOne({ id }, "role");
+    const { id } = req.user; // from the token
 
-    if (!check_member) {
+    const user = await User.findById(id, "isActive");
+
+    if (!user) {
       return res.status(404).json({
         status: 404,
         message: "member not found",
+        data: null,
       });
     }
-    if (check_member.role !== "member") {
+
+    if (!user.isActive) {
       return res.status(403).json({
         status: 403,
-        message: "user must be a member",
+        message: "Account is inactive",
+        data: null,
       });
     }
 
     const qr = await qr_generator(id);
 
-    res.status(200).json({
+    return res.status(200).json({
       status: 200,
       message: "qr code generated",
-      data: qr,
+      data: qr, // a data URL: "data:image/png;base64,..."
     });
   } catch (e) {
-    throw new Error(e);
+    next(e);
   }
 };
 

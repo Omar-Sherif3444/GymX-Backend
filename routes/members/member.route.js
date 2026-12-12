@@ -7,6 +7,8 @@ const authorization = require("../../middleware/authorization.middleware.js");
 const get_single_user = require("../../controller/members/get_single_user.controller.js");
 const get_member_pass = require("../../controller/members/get_member_pass.controller.js");
 const qr_code = require("../../controller/members/get_member_qr.controller.js");
+const upload = require("../../middleware/multer.middleware.js");
+const remove_member_photo = require("../../controller/members/remove_member_photo.controller.js");
 
 const member_router = express.Router();
 
@@ -22,26 +24,28 @@ member_router.get(
   authorization("member", "admin"),
   get_member_pass,
 );
-member_router.get(
-  "/dashboard",
-  authentication,
-  authorization("member", "admin"),
-  member_dashboard_data,
-);
+// member_router.get(
+//   "/dashboard",
+//   authentication,
+//   authorization("member", "admin"),
+//   member_dashboard_data,
+// );
 
 // member_router.get("/subscription", member_subscription_data);
 
-member_router.get(
-  "/qrcode/id",
-  authentication,
-  authorization("member"),
-  qr_code,
-);
-member_router.patch(
+member_router.get("/qrcode", authentication, authorization("member"), qr_code);
+member_router.put(
   "/edit",
   authentication,
   authorization("member", "admin"),
+  upload.single("profileImage"),
   update_member,
 );
 
+member_router.delete(
+  "/photo",
+  authentication,
+  authorization("member", "admin"),
+  remove_member_photo,
+);
 module.exports = member_router;
